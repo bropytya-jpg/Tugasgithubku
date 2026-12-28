@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Data Pasien</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #243447;
+        }
+
+        header {
+            background: #087f8c;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #05616b;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b2f5ea;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 5px solid #087f8c;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 32px;
+            color: #087f8c;
+            font-weight: bold;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #087f8c;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #087f8c;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-save {
+            background: #087f8c;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .btn-save:hover {
+            background: #05616b;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            margin-top: 20px;
+        }
+
+        .btn-delete {
+            background: #dc2626;
+            color: white;
+            padding: 7px 12px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        #pesan {
+            color: green;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            background: #087f8c;
+            color: white;
+            padding: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 Sistem Informasi Data Pasien</h1>
+    <p>Dashboard Manajemen Pasien Klinik</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#form-pasien">Input Pasien</a>
+    <a href="#data-pasien">Data Pasien</a>
+</nav>
+
+<main class="container">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+        <h2>Dashboard Utama</h2>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Total Pasien</h3>
+                <p id="totalPasien">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pasien Laki-laki</h3>
+                <p id="totalLaki">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pasien Perempuan</h3>
+                <p id="totalPerempuan">0</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM INPUT PASIEN -->
+    <section class="section" id="form-pasien">
+
+        <h2>Formulir Input Data Pasien</h2>
+
+        <form id="patientForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Nomor Rekam Medis</label>
+                    <input type="text" id="noRM"
+                           placeholder="Contoh: 000001" required>
+                </div>
+
+                <div>
+                    <label>Nama Pasien</label>
+                    <input type="text" id="nama"
+                           placeholder="Masukkan nama pasien" required>
+                </div>
+
+                <div>
+                    <label>Jenis Kelamin</label>
+                    <select id="jk" required>
+                        <option value="">Pilih jenis kelamin</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Tanggal Lahir</label>
+                    <input type="date" id="tglLahir" required>
+                </div>
+
+                <div>
+                    <label>Alamat</label>
+                    <input type="text" id="alamat"
+                           placeholder="Masukkan alamat" required>
+                </div>
+
+                <div>
+                    <label>Poli Tujuan</label>
+                    <select id="poli" required>
+                        <option value="">Pilih poli</option>
+                        <option value="Poli Umum">Poli Umum</option>
+                        <option value="Poli Gigi">Poli Gigi</option>
+                        <option value="Poli KIA">Poli KIA</option>
+                        <option value="Laboratorium">Laboratorium</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-save">
+                Simpan Data
+            </button>
+
+            <button type="reset" class="btn-reset">
+                Reset
+            </button>
+
+            <p id="pesan" role="status"></p>
+
+        </form>
+    </section>
+
+    <!-- TABEL DATA PASIEN -->
+    <section class="section" id="data-pasien">
+
+        <h2>Daftar Data Pasien</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>No. RM</th>
+                        <th>Nama</th>
+                        <th>Jenis Kelamin</th>
+                        <th>Tanggal Lahir</th>
+                        <th>Alamat</th>
+                        <th>Poli</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelPasien">
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Sistem Informasi Data Pasien</p>
+</footer>
+
+<script>
+
+    let dataPasien =
+        JSON.parse(localStorage.getItem("pasien")) || [];
+
+    const form = document.getElementById("patientForm");
+    const tabel = document.getElementById("tabelPasien");
+
+    // Menampilkan data pasien
+    function tampilkanData() {
+
+        tabel.innerHTML = "";
+
+        dataPasien.forEach(function(pasien, index) {
+
+            const tr = document.createElement("tr");
+
+            const isi = [
+                index + 1,
+                pasien.noRM,
+                pasien.nama,
+                pasien.jk,
+                pasien.tglLahir,
+                pasien.alamat,
+                pasien.poli
+            ];
+
+            isi.forEach(function(nilai) {
+                const td = document.createElement("td");
+                td.textContent = nilai;
+                tr.appendChild(td);
+            });
+
+            const tdAksi = document.createElement("td");
+            const tombol = document.createElement("button");
+
+            tombol.textContent = "Hapus";
+            tombol.className = "btn-delete";
+
+            tombol.addEventListener("click", function() {
+                hapusData(index);
+            });
+
+            tdAksi.appendChild(tombol);
+            tr.appendChild(tdAksi);
+            tabel.appendChild(tr);
+
+        });
+
+        if (dataPasien.length === 0) {
+            tabel.innerHTML =
+                '<tr><td colspan="8">Belum ada data pasien</td></tr>';
+        }
+
+        updateDashboard();
+    }
+
+    // Menghitung jumlah pasien
+    function updateDashboard() {
+
+        document.getElementById("totalPasien").textContent =
+            dataPasien.length;
+
+        document.getElementById("totalLaki").textContent =
+            dataPasien.filter(
+                p => p.jk === "Laki-laki"
+            ).length;
+
+        document.getElementById("totalPerempuan").textContent =
+            dataPasien.filter(
+                p => p.jk === "Perempuan"
+            ).length;
+    }
+
+    // Menyimpan data ke Local Storage
+    function simpanStorage() {
+        localStorage.setItem(
+            "pasien",
+            JSON.stringify(dataPasien)
+        );
+    }
+
+    // Proses input data pasien
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const pasienBaru = {
+            noRM: document.getElementById("noRM").value.trim(),
+            nama: document.getElementById("nama").value.trim(),
+            jk: document.getElementById("jk").value,
+            tglLahir: document.getElementById("tglLahir").value,
+            alamat: document.getElementById("alamat").value.trim(),
+            poli: document.getElementById("poli").value
+        };
+
+        const pesan = document.getElementById("pesan");
+
+        // Validasi nomor rekam medis
+        if (dataPasien.some(p => p.noRM === pasienBaru.noRM)) {
+            pesan.style.color = "red";
+            pesan.textContent = "Nomor rekam medis sudah terdaftar!";
+            return;
+        }
+
+        dataPasien.push(pasienBaru);
+
+        simpanStorage();
+        tampilkanData();
+
+        pesan.style.color = "green";
+        pesan.textContent = "Data pasien berhasil disimpan!";
+
+        form.reset();
+    });
+
+    // Menghapus data pasien
+    function hapusData(index) {
+
+        if (confirm("Yakin ingin menghapus data pasien?")) {
+
+            dataPasien.splice(index, 1);
+
+            simpanStorage();
+            tampilkanData();
+
+            document.getElementById("pesan").textContent =
+                "Data pasien berhasil dihapus.";
+        }
+    }
+
+    // Membatasi tanggal lahir agar tidak melebihi hari ini
+    const sekarang = new Date();
+    const tanggalLokal = new Date(
+        sekarang.getTime() - sekarang.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    document.getElementById("tglLahir").max = tanggalLokal;
+
+    // Menampilkan data saat halaman dibuka
+    tampilkanData();
+
+</script>
+
+</body>
+</html>
